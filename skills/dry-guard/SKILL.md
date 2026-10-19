@@ -35,6 +35,8 @@ The step is done when every piece of planned logic either points to existing cod
 
 Promoting keeps behavior identical for the original caller. If the new use needs a variation, that is a difference, so report it instead of adding a parameter on your own.
 
+Leave trivial logic alone. A one-liner a reader understands at a glance is not duplication worth removing, and it does not need to match how other files spell it. Write it the simplest, most readable way and move on. Don't rewrite it into another form, extract it into a helper, or report it as a difference. For example, in a Jenkins or shell script, use `$(seq 10)` instead of `1 2 3 4 5 6 7 8 9 10` or a counting loop, even if another file lists the numbers out.
+
 ## 3. Report differences before writing
 
 Give the user one entry per difference:
